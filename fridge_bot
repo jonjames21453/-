@@ -1,1 +1,15 @@
-
+fridge_bot/
+├── .env
+├── requirements.txt
+├── bot.py
+├── config.py
+├── database.py
+├── texts.py
+├── states.py
+├── keyboards.py
+├── services/
+│   └── gpt.py
+└── handlers/
+    ├── __init__.py
+    ├── start.py
+    └── fridge.py
