@@ -46,6 +46,13 @@ async def process_portions(event: MessageCallback, state: FSMContext):
 
 @dp.message_created(Registration.restrictions)
 async def process_restrictions(event: MessageCreated, state: FSMContext):
+from database import set_free_period
+from texts import FREE_DAYS
+
+# ... внутри process_restrictions после save_user:
+await set_free_period(event.from_user.id, 7)
+await event.answer(FREE_DAYS)
+await event.answer(MAIN_MENU, attachments=[main_menu_kb()]) 
     restrictions = event.message.body.text.strip()
     await state.update_data(restrictions=restrictions)
     await save_user(event.from_user.id, restrictions=restrictions)
