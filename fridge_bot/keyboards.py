@@ -1,34 +1,27 @@
-from maxapi.types import CallbackButton
-from maxapi.utils.inline_keyboard import InlineKeyboardBuilder
-
-def portions_kb():
-    builder = InlineKeyboardBuilder()
-    builder.row(CallbackButton(text="Только для меня", payload="portions:1"))
-    builder.row(CallbackButton(text="На двоих", payload="portions:2"))
-    builder.row(CallbackButton(text="Семья 3–4 человека", payload="portions:3-4"))
-    builder.row(CallbackButton(text="Большая семья", payload="portions:big"))
-    return builder.as_markup()
-
 def main_menu_kb():
     builder = InlineKeyboardBuilder()
     builder.row(CallbackButton(text="🥘 Из холодильника", payload="menu:fridge"))
     builder.row(CallbackButton(text="⏱ Ужин за 15 минут", payload="menu:fast"))
     builder.row(CallbackButton(text="🍳 Завтрак", payload="menu:breakfast"))
     builder.row(CallbackButton(text="💰 Бюджетный рецепт", payload="menu:budget"))
+    builder.row(CallbackButton(text="♻️ Из остатков", payload="menu:leftovers"))
+    builder.row(CallbackButton(text="📅 Меню на неделю", payload="menu:weekly"))
+    builder.row(CallbackButton(text="💎 Подписка", payload="menu:sub"))
     return builder.as_markup()
 
-def time_kb():
+def rate_kb():
     builder = InlineKeyboardBuilder()
-    builder.row(CallbackButton(text="10–15 минут", payload="time:15"))
-    builder.row(CallbackButton(text="До 30 минут", payload="time:30"))
-    builder.row(CallbackButton(text="До 45 минут", payload="time:45"))
-    builder.row(CallbackButton(text="Время не ограничено", payload="time:any"))
+    builder.row(
+        CallbackButton(text="1", payload="rate:1"),
+        CallbackButton(text="2", payload="rate:2"),
+        CallbackButton(text="3", payload="rate:3"),
+        CallbackButton(text="4", payload="rate:4"),
+        CallbackButton(text="5", payload="rate:5"),
+    )
     return builder.as_markup()
 
-def dishes_kb():
+def subscription_kb():
     builder = InlineKeyboardBuilder()
-    builder.row(CallbackButton(text="Первый рецепт", payload="dish:1"))
-    builder.row(CallbackButton(text="Второй рецепт", payload="dish:2"))
-    builder.row(CallbackButton(text="Третий рецепт", payload="dish:3"))
-    builder.row(CallbackButton(text="Ещё варианты", payload="dish:more"))
+    builder.row(CallbackButton(text="399 ₽ — 30 дней", payload="sub:30"))
+    builder.row(CallbackButton(text="990 ₽ — 365 дней", payload="sub:365"))
     return builder.as_markup()
