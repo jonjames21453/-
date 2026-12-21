@@ -35,3 +35,58 @@ async def get_user(user_id: int):
             if row:
                 return {"name": row[0], "portions": row[1], "restrictions": row[2]}
             return None
+async def init_db():
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY,
+                name TEXT,
+                portions TEXT,
+                restrictions TEXT,
+                subscription_until TIMESTAMP,
+                free_until TIMESTAMP,
+                last_active TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        await db.commit()
+
+async def update_last_active(user_id: int):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute(
+            "UPDATE users SET last_active = CURRENT_TIMESTAMP WHERE user_id = ?",
+            (user_id,)
+        )
+        await db.commit()
+
+async def set_free_period(user_id: int, days: int = 7):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("""
+            UPDATE users 
+            SET free_until = datetime('now', '+' || ? || ' days')
+            WHERE user_id = ?
+        """, (days, user_id))
+        await db.commit()
+
+async def set_subscription(user_id: int, days: int):
+    async with aiosqlite.connect(DB_PATH) as db:
+        await db.execute("""
+            UPDATE users 
+            SET subscription_until = datetime('now', '+' || ? || ' days')
+            WHERE user_id = ?
+        """, (days, user_id))
+        await db.commit()
+
+async def has_access(user_id: int) -> bool:
+    async with aiosqlite.connect(DB_PATH) as db:
+        async with db.execute("""
+            SELECT 
+                CASE 
+                    WHEN subscription_until > datetime('now') THEN 1
+                    WHEN free_until > datetime('now') THEN 1
+                    ELSE 0
+                END
+            FROM users WHERE user_id = ?
+        """, (user_id,)) as cursor:
+            row = await cursor.fetchone()
+            return bool(row and row[0])
