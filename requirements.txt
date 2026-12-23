@@ -1,5 +1,5 @@
-maxapi>=1.2.0
+maxapi
 python-dotenv
 google-generativeai
 aiosqlite
-requests 
+requests
